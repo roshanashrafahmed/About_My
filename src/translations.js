@@ -62,6 +62,8 @@ export const translations = {
       tag: '03',
       title: 'Projects',
       internalProject: 'Internal Project',
+      viewImages: 'View Screenshots',
+      sampleData: 'Sample data — no live records shown',
       items: [
         {
           title: 'Airline Ticket Booking (Tkinter)',
@@ -194,6 +196,8 @@ export const translations = {
       tag: '03',
       title: 'திட்டங்கள்',
       internalProject: 'உள் திட்டம்',
+      viewImages: 'திரைக்காட்சிகளைப் பார்க்க',
+      sampleData: 'மாதிரி தரவு — நேரடி பதிவுகள் இல்லை',
       items: [
         {
           title: 'விமான டிக்கெட் முன்பதிவு (Tkinter)',
@@ -326,6 +330,8 @@ export const translations = {
       tag: '03',
       title: 'प्रोजेक्ट्स',
       internalProject: 'आंतरिक परियोजना',
+      viewImages: 'स्क्रीनशॉट देखें',
+      sampleData: 'नमूना डेटा — कोई लाइव रिकॉर्ड नहीं',
       items: [
         {
           title: 'एयरलाइन टिकट बुकिंग (Tkinter)',

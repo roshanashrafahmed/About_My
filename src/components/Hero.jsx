@@ -53,15 +53,31 @@ const SOCIALS = [
   },
 ];
 
-const TECH = [
-  { name: 'Python', color: '#3776AB' },
-  { name: 'Java', color: '#E76F00' },
+// Skills from the resume, shown in two arcs beside the globe on hover.
+// Long names go in the top/bottom rows, where the split globe is narrowest.
+const TECH_RIGHT = [
   { name: 'JavaScript', color: '#D4B400' },
   { name: 'React', color: '#149ECA' },
-  { name: 'Node.js', color: '#5FA04E' },
-  { name: 'SQL', color: '#00758F' },
-  { name: 'HTML', color: '#E34F26' },
   { name: 'CSS', color: '#663399' },
+  { name: 'Django', color: '#44B78B' },
+  { name: 'Tailwind CSS', color: '#06B6D4' },
+];
+const TECH_LEFT = [
+  { name: 'PostgreSQL', color: '#336791' },
+  { name: 'Python', color: '#3776AB' },
+  { name: 'HTML', color: '#E34F26' },
+  { name: 'jQuery', color: '#0769AD' },
+  { name: 'Bootstrap', color: '#7952B3' },
+];
+// Distance from the globe centre to each badge's inner edge, per row. The globe
+// (radius 65px) splits 34px each way and tilts 12deg on hover, so the middle
+// rows need the most clearance; values checked against the rendered halves.
+const ROW_Y = [-64, -32, 0, 32, 64];
+const ROW_X = [78, 106, 116, 106, 78];
+const innerX = (y) => ROW_X[ROW_Y.indexOf(y)];
+const TECH = [
+  ...TECH_RIGHT.map((t, r) => ({ ...t, side: 1, y: ROW_Y[r] })),
+  ...TECH_LEFT.map((t, r) => ({ ...t, side: -1, y: ROW_Y[r] })),
 ];
 
 export default function Hero() {
@@ -138,23 +154,20 @@ export default function Hero() {
                 <span className="hero-globe-code absolute font-mono font-bold">&lt;/&gt;</span>
               </div>
               <ul className="hero-globe-langs">
-                {TECH.map((tech, i) => {
-                  const angle = (i / TECH.length) * 2 * Math.PI - Math.PI / 2;
-                  return (
-                    <li
-                      key={tech.name}
-                      className="hero-globe-lang absolute font-mono font-semibold whitespace-nowrap"
-                      style={{
-                        '--cos': Math.cos(angle).toFixed(3),
-                        '--y': `${Math.round(Math.sin(angle) * 82)}px`,
-                        '--i': i,
-                        '--c': tech.color,
-                      }}
-                    >
-                      {tech.name}
-                    </li>
-                  );
-                })}
+                {TECH.map((tech, i) => (
+                  <li
+                    key={tech.name}
+                    className={`hero-globe-lang ${tech.side > 0 ? 'right' : 'left'} absolute font-mono font-semibold whitespace-nowrap`}
+                    style={{
+                      '--x': `${tech.side * innerX(tech.y)}px`,
+                      '--y': `${tech.y}px`,
+                      '--i': i % 5,
+                      '--c': tech.color,
+                    }}
+                  >
+                    {tech.name}
+                  </li>
+                ))}
               </ul>
             </div>
 

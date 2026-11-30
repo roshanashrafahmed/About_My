@@ -1,4 +1,6 @@
+import { useState } from 'react';
 import { useLanguage } from '../LanguageContext.jsx';
+import ImageLightbox from './ImageLightbox.jsx';
 
 const PROJECT_LINKS = [
   'https://github.com/roshanashrafahmed/airline-ticket-booking-using-python/blob/main/roshan1.py',
@@ -11,8 +13,45 @@ const PROJECT_LINKS = [
   ],
 ];
 
+const ASCENT_IMG = `${import.meta.env.BASE_URL}assets/projects/hrms/`;
+const STYLCOVE_IMG = `${import.meta.env.BASE_URL}assets/projects/stylcove/`;
+
+// Screenshot galleries per project index. All names, IDs, contacts and amounts in them are sample data.
+const PROJECT_GALLERIES = {
+  4: [
+    {
+      label: 'Ascent',
+      images: [
+        { src: `${ASCENT_IMG}1-dashboard.webp`, caption: 'Employee dashboard — attendance punch, calendar, leave summary & quick actions' },
+        { src: `${ASCENT_IMG}6-approvals.webp`, caption: 'Approvals — pending leave requests by type with bulk approve, filters and export' },
+        { src: `${ASCENT_IMG}7-employee-profile.webp`, caption: 'Employee profile — personal, contact, employment and organization details' },
+        { src: `${ASCENT_IMG}2-system-admin.webp`, caption: 'System administration — access, organization, employee & location masters' },
+        { src: `${ASCENT_IMG}3-interns.webp`, caption: 'Interns module with the expanded navigation sidebar' },
+        { src: `${ASCENT_IMG}4-notifications.webp`, caption: 'Notifications — approve or reject travel, expense and leave requests inline' },
+        { src: `${ASCENT_IMG}5-reports.webp`, caption: 'Reports — attendance, leave and TADA expense statements' },
+      ],
+    },
+    {
+      label: 'Stylcove',
+      images: [
+        { src: `${STYLCOVE_IMG}01-dashboard.webp`, caption: 'Dashboard — attendance punch, calendar, leave balance, holidays and birthdays' },
+        { src: `${STYLCOVE_IMG}02-profile.webp`, caption: 'Profile — work profile, placement and personal & contact details' },
+        { src: `${STYLCOVE_IMG}03-edit-profile.webp`, caption: 'Edit profile — identity, employment and contact fields' },
+        { src: `${STYLCOVE_IMG}04-shift-scheduling.webp`, caption: 'Shift scheduling — monthly roster per employee with bulk assign' },
+        { src: `${STYLCOVE_IMG}05-attendance-muster.webp`, caption: 'Attendance muster — month grid grouped by region with P / A / L / WO totals' },
+        { src: `${STYLCOVE_IMG}06-salary-generation.webp`, caption: 'Salary generation — gross, LOP, payable days and pay components' },
+        { src: `${STYLCOVE_IMG}07-payroll-management.webp`, caption: 'Payroll management — setup, processing, payslips and approvals' },
+        { src: `${STYLCOVE_IMG}08-manager-self-service.webp`, caption: 'Manager self service — travel, attendance, claims, leave and expense approvals' },
+        { src: `${STYLCOVE_IMG}09-letter-management.webp`, caption: 'Letter management — offer, confirmation, promotion and exit letters' },
+        { src: `${STYLCOVE_IMG}10-confirmation-letter.webp`, caption: 'Confirmation letter — company, employee and confirmation details' },
+      ],
+    },
+  ],
+};
+
 export default function Projects() {
   const { t } = useLanguage();
+  const [gallery, setGallery] = useState(null);
 
   return (
     <section className="section projects-section relative overflow-hidden py-[50px]" id="projects">
@@ -43,10 +82,27 @@ export default function Projects() {
               ) : (
                 <span className="project-link muted relative font-semibold text-[0.9rem]">{t.projects.internalProject}</span>
               )}
+              {PROJECT_GALLERIES[i] && (
+                <div className="project-gallery relative">
+                  <span className="project-gallery-label">{t.projects.viewImages}</span>
+                  <div className="flex flex-wrap gap-2">
+                    {PROJECT_GALLERIES[i].map((g) => (
+                      <button type="button" key={g.label} className="project-gallery-btn" onClick={() => setGallery({ images: g.images, title: `${p.title} · ${g.label}` })}>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>
+                        {g.label}
+                        <span className="project-gallery-count">{g.images.length}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
             </article>
           ))}
         </div>
       </div>
+      {gallery && (
+        <ImageLightbox images={gallery.images} title={gallery.title} note={t.projects.sampleData} onClose={() => setGallery(null)} />
+      )}
     </section>
   );
 }
