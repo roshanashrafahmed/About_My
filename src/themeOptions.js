@@ -9,6 +9,9 @@ export const ACCENTS = [
   { id: 'forest', label: 'Forest', colors: ['#2f7a34', '#57a05c', '#f2c14e'] },
   { id: 'crimson', label: 'Crimson', colors: ['#b3261e', '#d9534a', '#ffb648'] },
   { id: 'graphite', label: 'Graphite', colors: ['#334155', '#64748b', '#f59e0b'] },
+  { id: 'desert', label: 'Desert', colors: ['#a8641f', '#d09a56', '#f4e2b8'] },
+  { id: 'water', label: 'Water', colors: ['#0e7490', '#22b8cf', '#a5f3fc'] },
+  { id: 'snow', label: 'Snow', colors: ['#4a7396', '#8fb8d8', '#e6f1fa'] },
 ];
 
 // Fonts: `query` is the Google Fonts css2 family spec (only weights each font ships).

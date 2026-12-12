@@ -43,6 +43,12 @@
 :root[data-accent="forest"]   { --brand: #2f7a34; --brand-2: #57a05c; --brand-3: #f2c14e; }
 :root[data-accent="crimson"]  { --brand: #b3261e; --brand-2: #d9534a; --brand-3: #ffb648; }
 :root[data-accent="graphite"] { --brand: #334155; --brand-2: #64748b; --brand-3: #f59e0b; }
+:root[data-accent="desert"]   { --brand: #a8641f; --brand-2: #d09a56; --brand-3: #f4c77a; }
+:root[data-accent="water"]    { --brand: #0e7490; --brand-2: #22b8cf; --brand-3: #7ce3f2; }
+:root[data-accent="snow"]     { --brand: #4a7396; --brand-2: #8fb8d8; --brand-3: #bfe0f5; }
+:root[data-theme="dark"][data-accent="desert"]   { --brand: #dba25c; --brand-2: #ecc088; }
+:root[data-theme="dark"][data-accent="water"]    { --brand: #2bbcd6; --brand-2: #6fdcec; }
+:root[data-theme="dark"][data-accent="snow"]     { --brand: #a6cbe8; --brand-2: #cfe5f6; }
 :root[data-theme="dark"][data-accent="ocean"]    { --brand: #5b93ea; --brand-2: #86b1f2; }
 :root[data-theme="dark"][data-accent="violet"]   { --brand: #9a7bee; --brand-2: #b9a2f5; }
 :root[data-theme="dark"][data-accent="rose"]     { --brand: #ec6f98; --brand-2: #f59ab8; }
@@ -50,6 +56,16 @@
 :root[data-theme="dark"][data-accent="forest"]   { --brand: #62b268; --brand-2: #8ccc90; }
 :root[data-theme="dark"][data-accent="crimson"]  { --brand: #e5645b; --brand-2: #ef8f88; }
 :root[data-theme="dark"][data-accent="graphite"] { --brand: #94a3b8; --brand-2: #cbd5e1; }
+
+/* Animated scene for Snow / Water / Desert themes */
+.theme-effects {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 30;
+}
 
 html { scroll-behavior: smooth; }
 

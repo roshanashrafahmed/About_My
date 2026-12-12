@@ -13,6 +13,7 @@ import Footer from './components/Footer.jsx';
 import ToTopButton from './components/ToTopButton.jsx';
 import Chatbot from './components/Chatbot.jsx';
 import ThemePanel from './components/ThemePanel.jsx';
+import ThemeEffects from './components/ThemeEffects.jsx';
 import { isOwnerMode, logView } from './firebase.js';
 import { CORNERS, DEFAULT_SETTINGS, FONTS, TEXT_SIZES, loadFonts, readSettings, saveSettings } from './themeOptions.js';
 
@@ -127,6 +128,8 @@ export default function App() {
     <>
       <Loader hidden={!loading} />
       <CustomCursor enabled={settings.cursor} />
+
+      <ThemeEffects accent={settings.accent} dark={theme === 'dark'} enabled={settings.motion} />
 
       <div className="bg-blob blob-1"></div>
       <div className="bg-blob blob-2"></div>
