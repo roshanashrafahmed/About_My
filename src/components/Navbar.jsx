@@ -144,6 +144,7 @@ export default function Navbar({
               onClick={() => setLangOpen((open) => !open)}
             >
               <svg
+                className="lang-globe"
                 width="13"
                 height="13"
                 viewBox="0 0 24 24"
@@ -152,6 +153,7 @@ export default function Navbar({
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
+                aria-hidden="true"
               >
                 <circle cx="12" cy="12" r="10" />
                 <path d="M2 12h20" />

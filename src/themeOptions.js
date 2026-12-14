@@ -12,6 +12,8 @@ export const ACCENTS = [
   { id: 'desert', label: 'Desert', colors: ['#a8641f', '#d09a56', '#f4e2b8'] },
   { id: 'water', label: 'Water', colors: ['#0e7490', '#22b8cf', '#a5f3fc'] },
   { id: 'snow', label: 'Snow', colors: ['#4a7396', '#8fb8d8', '#e6f1fa'] },
+  // Colour picked by the visitor; its shades are derived in customAccentVars().
+  { id: 'custom', label: 'Custom', colors: null },
 ];
 
 // Fonts: `query` is the Google Fonts css2 family spec (only weights each font ships).
@@ -46,6 +48,7 @@ export const CORNERS = [
 export const DEFAULT_SETTINGS = {
   mode: 'light',
   accent: 'default',
+  customColor: '#286f6c',
   font: 'default',
   textSize: 'md',
   corners: 'rounded',
@@ -55,6 +58,21 @@ export const DEFAULT_SETTINGS = {
 };
 
 const SETTINGS_KEY = 'themeSettings';
+const HEX = /^#[0-9a-f]{6}$/i;
+
+// Mix a #rrggbb colour toward white (t>0) so the custom accent gets a lighter second shade.
+function lighten(hex, t) {
+  const n = parseInt(hex.slice(1), 16);
+  const ch = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => Math.round(v + (255 - v) * t));
+  return '#' + ch.map((v) => v.toString(16).padStart(2, '0')).join('');
+}
+
+// CSS variables for the custom accent. Dark mode uses lighter shades so text stays readable.
+export function customAccentVars(hex, dark) {
+  return dark
+    ? { '--brand': lighten(hex, 0.25), '--brand-2': lighten(hex, 0.5), '--brand-3': '#ffb648' }
+    : { '--brand': hex, '--brand-2': lighten(hex, 0.25), '--brand-3': '#ffb648' };
+}
 const CHOICES = { mode: MODES, accent: ACCENTS, font: FONTS, textSize: TEXT_SIZES, corners: CORNERS };
 
 // Read saved settings, dropping any value that is no longer a valid choice.
@@ -69,7 +87,7 @@ export function readSettings() {
   Object.keys(settings).forEach((key) => {
     const value = stored[key] ?? legacy[key];
     if (value == null) return;
-    if (CHOICES[key] ? CHOICES[key].some((c) => c.id === value) : typeof value === 'boolean') settings[key] = value;
+    if (key === 'customColor' ? HEX.test(value) : CHOICES[key] ? CHOICES[key].some((c) => c.id === value) : typeof value === 'boolean') settings[key] = value;
   });
   return settings;
 }

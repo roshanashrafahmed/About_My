@@ -43,7 +43,7 @@ function Switch({ label, hint, checked, onChange }) {
 
 export default function ThemePanel({ open, onClose, settings, updateSettings, resetSettings }) {
   const closeRef = useRef(null);
-  const { mode, accent, font, textSize, corners, motion, cursor, chatbot } = settings;
+  const { mode, accent, customColor, font, textSize, corners, motion, cursor, chatbot } = settings;
 
   // Load every font once the panel opens so the previews render in their own typeface.
   useEffect(() => {
@@ -94,7 +94,7 @@ export default function ThemePanel({ open, onClose, settings, updateSettings, re
         <section className="theme-panel-section">
           <h3 className="theme-panel-label">Colour theme</h3>
           <div className="theme-accent-grid">
-            {ACCENTS.map((a) => (
+            {ACCENTS.filter((a) => a.id !== 'custom').map((a) => (
               <button
                 key={a.id}
                 type="button"
@@ -113,6 +113,24 @@ export default function ThemePanel({ open, onClose, settings, updateSettings, re
                 <span className="theme-accent-name">{a.label}</span>
               </button>
             ))}
+            <label className={`theme-accent-option theme-accent-custom${accent === 'custom' ? ' active' : ''}`}>
+              <span
+                className="theme-accent-swatch"
+                style={{ background: accent === 'custom' ? customColor : 'conic-gradient(#e5484d, #f5a524, #f2e14e, #46a758, #3e9bd8, #8e4ec6, #e5484d)' }}
+              >
+                {accent === 'custom' && (
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                )}
+              </span>
+              <span className="theme-accent-name">Custom</span>
+              <input
+                type="color"
+                className="theme-accent-picker"
+                value={customColor}
+                aria-label="Pick a custom colour"
+                onChange={(e) => updateSettings({ accent: 'custom', customColor: e.target.value })}
+              />
+            </label>
           </div>
         </section>
 

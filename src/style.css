@@ -2070,3 +2070,22 @@ img { max-width: 100%; display: block; }
 @keyframes resume-dl-installed { 100% { width: 150px; } }
 @keyframes resume-dl-circle-delete { 100% { opacity: 0; visibility: hidden; } }
 @keyframes resume-dl-show-message { 100% { opacity: 1; visibility: visible; } }
+
+/* Language button: outline globe that slowly rotates */
+.lang-globe { flex-shrink: 0; animation: lang-globe-spin 8s linear infinite; }
+@keyframes lang-globe-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .lang-globe { animation: none; } }
+:root[data-reduce-motion] .lang-globe { animation: none; }
+
+/* Custom colour tile: the native colour input sits invisibly over the whole tile */
+.theme-accent-custom { position: relative; }
+.theme-accent-picker {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+}

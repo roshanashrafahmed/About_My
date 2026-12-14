@@ -15,7 +15,7 @@ import Chatbot from './components/Chatbot.jsx';
 import ThemePanel from './components/ThemePanel.jsx';
 import ThemeEffects from './components/ThemeEffects.jsx';
 import { isOwnerMode, logView } from './firebase.js';
-import { CORNERS, DEFAULT_SETTINGS, FONTS, TEXT_SIZES, loadFonts, readSettings, saveSettings } from './themeOptions.js';
+import { CORNERS, DEFAULT_SETTINGS, FONTS, TEXT_SIZES, customAccentVars, loadFonts, readSettings, saveSettings } from './themeOptions.js';
 
 const SECTION_IDS = ['home', 'about', 'experience', 'projects', 'skills', 'contact'];
 const LOADER_DURATION_MS = 1200;
@@ -69,6 +69,18 @@ export default function App() {
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
+
+  // Custom accent: inline variables override the stylesheet's accent colours.
+  useEffect(() => {
+    const root = document.documentElement;
+    const names = ['--brand', '--brand-2', '--brand-3'];
+    if (settings.accent === 'custom') {
+      const vars = customAccentVars(settings.customColor, theme === 'dark');
+      names.forEach((n) => root.style.setProperty(n, vars[n]));
+    } else {
+      names.forEach((n) => root.style.removeProperty(n));
+    }
+  }, [settings.accent, settings.customColor, theme]);
 
   useEffect(() => {
     document.documentElement.style.filter = `brightness(${autoBrightness ? 100 : brightness}%)`;
