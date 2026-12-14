@@ -15,6 +15,8 @@ export const translations = {
       roleTag: 'Jr.',
       role: 'Fullstack Developer',
       resume: 'Download Resume',
+      resumeBtn: 'Download',
+      resumeDone: 'Downloaded',
     },
     about: {
       tag: '01',
@@ -23,9 +25,9 @@ export const translations = {
       headingHighlight: 'Code',
       focus: [
         { title: 'Frontend Engineering', tags: ['React', 'JavaScript', 'HTML', 'CSS', 'Tailwind'] },
-        { title: 'Backend Development', tags: ['Python', 'Django', 'REST APIs'] },
+        { title: 'Backend Development', tags: ['Python', 'Django', 'FastAPI', 'REST APIs', 'Postman'] },
         { title: 'Database Management', tags: ['SQL', 'PostgreSQL', 'Data Handling'] },
-        { title: 'Software Quality', tags: ['Manual Testing', 'Playwright', 'TypeScript'] },
+        { title: 'Software Quality', tags: ['Manual Testing', 'Postman'] },
       ],
       text: [
         'I am a passionate Software Developer focused on building modern, responsive, and user-friendly web applications. With hands-on experience in Python, Django, React, JavaScript, and SQL, I enjoy transforming ideas into practical software solutions.',
@@ -149,6 +151,8 @@ export const translations = {
       roleTag: 'ஜூ.',
       role: 'முழு அடுக்கு டெவலப்பர்',
       resume: 'ரெஸ்யூமை பதிவிறக்கவும்',
+      resumeBtn: 'பதிவிறக்கு',
+      resumeDone: 'முடிந்தது',
     },
     about: {
       tag: '01',
@@ -157,9 +161,9 @@ export const translations = {
       headingHighlight: 'குறியீட்டின்',
       focus: [
         { title: 'Frontend பொறியியல்', tags: ['React', 'JavaScript', 'HTML', 'CSS', 'Tailwind'] },
-        { title: 'Backend மேம்பாடு', tags: ['Python', 'Django', 'REST APIs'] },
+        { title: 'Backend மேம்பாடு', tags: ['Python', 'Django', 'FastAPI', 'REST APIs', 'Postman'] },
         { title: 'தரவுத்தள மேலாண்மை', tags: ['SQL', 'PostgreSQL', 'தரவு கையாளுதல்'] },
-        { title: 'மென்பொருள் தரம்', tags: ['கைமுறை சோதனை', 'Playwright', 'TypeScript'] },
+        { title: 'மென்பொருள் தரம்', tags: ['கைமுறை சோதனை', 'Postman'] },
       ],
       text: [
         'நவீன, பதிலளிக்கும் மற்றும் பயனர் நட்பு வலை பயன்பாடுகளை உருவாக்குவதில் கவனம் செலுத்தும் ஆர்வமுள்ள மென்பொருள் டெவலப்பர் நான். Python, Django, React, JavaScript மற்றும் SQL ஆகியவற்றில் நேரடி அனுபவத்துடன், யோசனைகளை நடைமுறை மென்பொருள் தீர்வுகளாக மாற்றுவதை நான் விரும்புகிறேன்.',
@@ -283,6 +287,8 @@ export const translations = {
       roleTag: 'जूनि.',
       role: 'फुलस्टैक डेवलपर',
       resume: 'रिज़्यूमे डाउनलोड करें',
+      resumeBtn: 'डाउनलोड',
+      resumeDone: 'हो गया',
     },
     about: {
       tag: '01',
@@ -291,9 +297,9 @@ export const translations = {
       headingHighlight: 'कोड',
       focus: [
         { title: 'फ्रंटएंड इंजीनियरिंग', tags: ['React', 'JavaScript', 'HTML', 'CSS', 'Tailwind'] },
-        { title: 'बैकएंड डेवलपमेंट', tags: ['Python', 'Django', 'REST APIs'] },
+        { title: 'बैकएंड डेवलपमेंट', tags: ['Python', 'Django', 'FastAPI', 'REST APIs', 'Postman'] },
         { title: 'डेटाबेस प्रबंधन', tags: ['SQL', 'PostgreSQL', 'डेटा हैंडलिंग'] },
-        { title: 'सॉफ्टवेयर गुणवत्ता', tags: ['मैनुअल टेस्टिंग', 'Playwright', 'TypeScript'] },
+        { title: 'सॉफ्टवेयर गुणवत्ता', tags: ['मैनुअल टेस्टिंग', 'Postman'] },
       ],
       text: [
         'मैं एक उत्साही सॉफ्टवेयर डेवलपर हूँ जो आधुनिक, रिस्पॉन्सिव और उपयोगकर्ता-अनुकूल वेब एप्लिकेशन बनाने पर केंद्रित है। Python, Django, React, JavaScript और SQL में व्यावहारिक अनुभव के साथ, मुझे विचारों को व्यावहारिक सॉफ्टवेयर समाधानों में बदलना पसंद है।',
