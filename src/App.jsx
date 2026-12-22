@@ -14,7 +14,7 @@ import ToTopButton from './components/ToTopButton.jsx';
 import Chatbot from './components/Chatbot.jsx';
 import ThemePanel from './components/ThemePanel.jsx';
 import ThemeEffects from './components/ThemeEffects.jsx';
-import { isOwnerMode, logView } from './firebase.js';
+import { isOwnerMode, logView, watchSiteConfig } from './firebase.js';
 import { CORNERS, DEFAULT_SETTINGS, FONTS, TEXT_SIZES, customAccentVars, loadFonts, readSettings, saveSettings } from './themeOptions.js';
 
 const SECTION_IDS = ['home', 'about', 'experience', 'projects', 'skills', 'contact'];
@@ -39,7 +39,12 @@ export default function App() {
   const [ownerMode] = useState(isOwnerMode);
   const [themePanelOpen, setThemePanelOpen] = useState(false);
 
+  // Owner-controlled site settings; screenshots stay visible unless the owner turns them off.
+  const [siteConfig, setSiteConfig] = useState({});
+  const projectImages = siteConfig.projectImages !== false;
+
   useEffect(() => { logView(); }, []);
+  useEffect(() => watchSiteConfig(setSiteConfig), []);
   const closeThemePanel = useCallback(() => setThemePanelOpen(false), []);
 
   useEffect(() => {
@@ -166,11 +171,13 @@ export default function App() {
         settings={settings}
         updateSettings={updateSettings}
         resetSettings={resetSettings}
+        ownerMode={ownerMode}
+        projectImages={projectImages}
       />
       <Hero />
       <About />
       <Experience />
-      <Projects />
+      <Projects showImages={projectImages} />
       <Skills />
       <Contact />
       <Footer />

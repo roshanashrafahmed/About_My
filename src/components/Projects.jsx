@@ -49,7 +49,7 @@ const PROJECT_GALLERIES = {
   ],
 };
 
-export default function Projects() {
+export default function Projects({ showImages = true }) {
   const { t } = useLanguage();
   const [gallery, setGallery] = useState(null);
 
@@ -82,7 +82,7 @@ export default function Projects() {
               ) : (
                 <span className="project-link muted relative font-semibold text-[0.9rem]">{t.projects.internalProject}</span>
               )}
-              {PROJECT_GALLERIES[i] && (
+              {showImages && PROJECT_GALLERIES[i] && (
                 <div className="project-gallery relative">
                   <span className="project-gallery-label">{t.projects.viewImages}</span>
                   <div className="flex flex-wrap gap-2">

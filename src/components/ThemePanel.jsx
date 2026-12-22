@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { firebaseReady, isOwner, updateSiteConfig, watchAuth } from '../firebase.js';
 import { ACCENTS, CORNERS, FONTS, MODES, TEXT_SIZES, isDefaultSettings, loadFonts } from '../themeOptions.js';
 
 const MODE_ICONS = {
@@ -29,9 +30,9 @@ function Segmented({ label, options, value, onChange, renderOption }) {
   );
 }
 
-function Switch({ label, hint, checked, onChange }) {
+function Switch({ label, hint, checked, onChange, disabled = false }) {
   return (
-    <button type="button" role="switch" aria-checked={checked} className="theme-switch-row" onClick={() => onChange(!checked)}>
+    <button type="button" role="switch" aria-checked={checked} className="theme-switch-row" disabled={disabled} onClick={() => onChange(!checked)}>
       <span className="theme-switch-text">
         <span className="theme-switch-label">{label}</span>
         <span className="theme-switch-hint">{hint}</span>
@@ -41,7 +42,45 @@ function Switch({ label, hint, checked, onChange }) {
   );
 }
 
-export default function ThemePanel({ open, onClose, settings, updateSettings, resetSettings }) {
+// Admin-only controls (page opened with ?admin). Changes apply to every visitor,
+// so they need the owner's Google sign-in (done from the notification bell).
+function AdminSection({ projectImages }) {
+  const [user, setUser] = useState(null);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState('');
+  useEffect(() => watchAuth(setUser), []);
+  const owner = isOwner(user);
+
+  const toggle = (value) => {
+    setSaving(true);
+    setError('');
+    updateSiteConfig({ projectImages: value })
+      .catch(() => setError('Could not save. Check firestore.rules.'))
+      .finally(() => setSaving(false));
+  };
+
+  let hint = 'Stylcove & Ascent HRMS screenshots for all visitors';
+  if (!firebaseReady) hint = 'Firebase is not configured';
+  else if (!owner) hint = 'Sign in as owner from the bell to change';
+  else if (error) hint = error;
+
+  return (
+    <section className="theme-panel-section">
+      <h3 className="theme-panel-label">Admin</h3>
+      <div className="theme-switch-list">
+        <Switch
+          label="Project images"
+          hint={hint}
+          checked={projectImages}
+          disabled={!owner || saving}
+          onChange={toggle}
+        />
+      </div>
+    </section>
+  );
+}
+
+export default function ThemePanel({ open, onClose, settings, updateSettings, resetSettings, ownerMode = false, projectImages = true }) {
   const closeRef = useRef(null);
   const { mode, accent, customColor, font, textSize, corners, motion, cursor, chatbot } = settings;
 
@@ -183,6 +222,8 @@ export default function ThemePanel({ open, onClose, settings, updateSettings, re
             <Switch label="Chatbot" hint="AI assistant (back-to-top moves left)" checked={chatbot} onChange={(v) => updateSettings({ chatbot: v })} />
           </div>
         </section>
+
+        {ownerMode && <AdminSection projectImages={projectImages} />}
 
         <div className="theme-panel-foot">
           <button type="button" className="theme-reset" disabled={isDefault} onClick={resetSettings}>

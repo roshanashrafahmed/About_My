@@ -1,7 +1,7 @@
 import { initializeApp } from 'firebase/app';
 import { GoogleAuthProvider, getAuth, onAuthStateChanged, signInWithPopup, signOut } from 'firebase/auth';
 import {
-  addDoc, collection, getFirestore, limit, onSnapshot, orderBy, query, serverTimestamp,
+  addDoc, collection, doc, getFirestore, limit, onSnapshot, orderBy, query, serverTimestamp, setDoc,
 } from 'firebase/firestore';
 
 // Values come from .env.local (see .env.example). They are public web keys;
@@ -75,4 +75,16 @@ export function watchEvents(callback, onError) {
       return { id: d.id, ...data, createdAt: data.createdAt?.toDate() ?? new Date() };
     }));
   }, onError);
+}
+
+// Site-wide settings the owner controls (e.g. whether project screenshots are shown).
+// Everyone can read them; only the owner can change them (see firestore.rules).
+export function watchSiteConfig(callback) {
+  if (!db) return () => {};
+  return onSnapshot(doc(db, 'config', 'site'), (snap) => callback(snap.data() || {}), () => callback({}));
+}
+
+export function updateSiteConfig(patch) {
+  if (!db) return Promise.reject(new Error('Firebase is not configured'));
+  return setDoc(doc(db, 'config', 'site'), patch, { merge: true });
 }

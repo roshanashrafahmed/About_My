@@ -32,6 +32,14 @@ service cloud.firestore {
       allow update: if false;
     }
 
+    // Site settings: anyone can read, only the owner can change.
+    match /config/site {
+      allow read: if true;
+      allow write: if isOwner()
+        && request.resource.data.keys().hasOnly(['projectImages'])
+        && request.resource.data.projectImages is bool;
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }
