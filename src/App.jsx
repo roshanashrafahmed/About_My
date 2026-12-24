@@ -14,7 +14,7 @@ import ToTopButton from './components/ToTopButton.jsx';
 import Chatbot from './components/Chatbot.jsx';
 import ThemePanel from './components/ThemePanel.jsx';
 import ThemeEffects from './components/ThemeEffects.jsx';
-import { isOwnerMode, logView, watchSiteConfig } from './firebase.js';
+import { firebaseReady, isOwnerMode, logView, watchSiteConfig } from './firebase.js';
 import { CORNERS, DEFAULT_SETTINGS, FONTS, TEXT_SIZES, customAccentVars, loadFonts, readSettings, saveSettings } from './themeOptions.js';
 
 const SECTION_IDS = ['home', 'about', 'experience', 'projects', 'skills', 'contact'];
@@ -41,7 +41,13 @@ export default function App() {
 
   // Owner-controlled site settings; screenshots stay visible unless the owner turns them off.
   const [siteConfig, setSiteConfig] = useState({});
-  const projectImages = siteConfig.projectImages !== false;
+  // Without Firebase the switch can only be remembered in this browser.
+  const [localImages, setLocalImages] = useState(() => localStorage.getItem('projectImages') !== 'false');
+  const projectImages = firebaseReady ? siteConfig.projectImages !== false : localImages;
+  const setLocalProjectImages = useCallback((value) => {
+    setLocalImages(value);
+    try { localStorage.setItem('projectImages', String(value)); } catch { /* storage blocked */ }
+  }, []);
 
   useEffect(() => { logView(); }, []);
   useEffect(() => watchSiteConfig(setSiteConfig), []);
@@ -173,6 +179,7 @@ export default function App() {
         resetSettings={resetSettings}
         ownerMode={ownerMode}
         projectImages={projectImages}
+        onLocalProjectImages={setLocalProjectImages}
       />
       <Hero />
       <About />

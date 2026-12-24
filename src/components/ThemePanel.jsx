@@ -44,7 +44,7 @@ function Switch({ label, hint, checked, onChange, disabled = false }) {
 
 // Admin-only controls (page opened with ?admin). Changes apply to every visitor,
 // so they need the owner's Google sign-in (done from the notification bell).
-function AdminSection({ projectImages }) {
+function AdminSection({ projectImages, onLocalProjectImages }) {
   const [user, setUser] = useState(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
@@ -52,6 +52,7 @@ function AdminSection({ projectImages }) {
   const owner = isOwner(user);
 
   const toggle = (value) => {
+    if (!firebaseReady) { onLocalProjectImages(value); return; }
     setSaving(true);
     setError('');
     updateSiteConfig({ projectImages: value })
@@ -60,7 +61,7 @@ function AdminSection({ projectImages }) {
   };
 
   let hint = 'Stylcove & Ascent HRMS screenshots for all visitors';
-  if (!firebaseReady) hint = 'Firebase is not configured';
+  if (!firebaseReady) hint = 'Stylcove & Ascent HRMS screenshots (saved in this browser)';
   else if (!owner) hint = 'Sign in as owner from the bell to change';
   else if (error) hint = error;
 
@@ -72,7 +73,7 @@ function AdminSection({ projectImages }) {
           label="Project images"
           hint={hint}
           checked={projectImages}
-          disabled={!owner || saving}
+          disabled={firebaseReady && (!owner || saving)}
           onChange={toggle}
         />
       </div>
@@ -80,7 +81,7 @@ function AdminSection({ projectImages }) {
   );
 }
 
-export default function ThemePanel({ open, onClose, settings, updateSettings, resetSettings, ownerMode = false, projectImages = true }) {
+export default function ThemePanel({ open, onClose, settings, updateSettings, resetSettings, ownerMode = false, projectImages = true, onLocalProjectImages }) {
   const closeRef = useRef(null);
   const { mode, accent, customColor, font, textSize, corners, motion, cursor, chatbot } = settings;
 
@@ -223,7 +224,7 @@ export default function ThemePanel({ open, onClose, settings, updateSettings, re
           </div>
         </section>
 
-        {ownerMode && <AdminSection projectImages={projectImages} />}
+        {ownerMode && <AdminSection projectImages={projectImages} onLocalProjectImages={onLocalProjectImages} />}
 
         <div className="theme-panel-foot">
           <button type="button" className="theme-reset" disabled={isDefault} onClick={resetSettings}>
