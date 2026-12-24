@@ -19,7 +19,7 @@
   --border: #e6ebf2;
   --shadow: 0 20px 45px -20px rgba(20, 40, 90, 0.16);
   --radius: 20px;
-  --nav-h: 78px;
+  --nav-h: 60px;
 }
 
 :root[data-theme="dark"] {
@@ -1792,7 +1792,7 @@ img { max-width: 100%; display: block; }
    Renamed .theme-switch -> .sun-moon-switch (that name is used by the theme panel);
    day sky / night sky colours follow the active theme. */
 .sun-moon-switch {
-  --toggle-size: 9px;
+  --toggle-size: 8px;
   --container-width: 5.625em;
   --container-height: 2.5em;
   --container-radius: 6.25em;

@@ -9,27 +9,27 @@ const LOGO_URL = `${import.meta.env.BASE_URL}assets/mylogo.png`;
 
 const NAV_ICONS = {
   home: (
-    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <path d="M3 11.5 12 4l9 7.5" />
       <path d="M5.5 10v9a1 1 0 0 0 1 1H9.5v-6h5v6H17.5a1 1 0 0 0 1-1v-9" />
     </svg>
   ),
   experience: (
-    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <rect x="3" y="7.5" width="18" height="12" rx="2" />
       <path d="M8 7.5V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1.5" />
       <path d="M3 12.5h18" />
     </svg>
   ),
   project: (
-    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <rect x="3" y="4" width="18" height="16" rx="2" />
       <path d="M3 9h18" />
       <path d="M8 4v5" />
     </svg>
   ),
   contact: (
-    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <rect x="3" y="5" width="18" height="14" rx="2" />
       <path d="m3 7 9 6 9-6" />
     </svg>
@@ -95,12 +95,12 @@ export default function Navbar({
         {/* Logo */}
         <a
           href="#home"
-          className="logo font-extrabold text-[1.15rem] tracking-[-0.01em] flex items-center gap-1"
+          className="logo font-extrabold text-[1rem] tracking-[-0.01em] flex items-center gap-1"
         >
           <img
             src={LOGO_URL}
             alt="R"
-            className="logo-mark-img h-[26px] w-auto"
+            className="logo-mark-img h-[22px] w-auto"
           />
 
           <span className="logo-text">
@@ -120,7 +120,7 @@ export default function Navbar({
             <a
               key={key}
               href={NAV_HREFS[key]}
-              className={`nav-link flex items-center gap-1.5 px-4 py-2.5 rounded-full text-[0.82rem] font-medium transition-all duration-300${activeSection === NAV_HREFS[key].slice(1) ? ' active' : ''}`}
+              className={`nav-link flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[0.78rem] font-medium transition-all duration-300${activeSection === NAV_HREFS[key].slice(1) ? ' active' : ''}`}
               onClick={() => setNavOpen(false)}
             >
               <span className="nav-icon flex items-center">
@@ -138,7 +138,7 @@ export default function Navbar({
           {/* Language Switcher */}
           <div className="lang-switcher relative" ref={langRef}>
             <button
-              className="lang-toggle flex items-center gap-1.5 h-8 px-2.5 rounded-full text-[0.68rem] font-bold tracking-[0.02em] cursor-pointer transition-all duration-300"
+              className="lang-toggle flex items-center gap-1.5 h-7 px-2.5 rounded-full text-[0.68rem] font-bold tracking-[0.02em] cursor-pointer transition-all duration-300"
               aria-label="Change language"
               aria-expanded={langOpen}
               onClick={() => setLangOpen((open) => !open)}
@@ -195,7 +195,7 @@ export default function Navbar({
           />
 
           {/* Brightness Control */}
-          <div className="brightness-control flex items-center gap-1.5 h-8 px-2.5 rounded-full">
+          <div className="brightness-control flex items-center gap-1.5 h-7 px-2.5 rounded-full">
             <button
               type="button"
               className={`brightness-auto-toggle flex items-center justify-center bg-transparent border-none p-0 cursor-pointer${autoBrightness ? ' is-auto' : ''}`}
@@ -278,7 +278,7 @@ export default function Navbar({
           {/* Theme Settings */}
           <button
             type="button"
-            className="theme-menu-toggle flex items-center justify-center w-8 h-8 rounded-full cursor-pointer transition-all duration-300"
+            className="theme-menu-toggle flex items-center justify-center w-7 h-7 rounded-full cursor-pointer transition-all duration-300"
             aria-label="Open theme settings"
             aria-haspopup="dialog"
             aria-expanded={themePanelOpen}

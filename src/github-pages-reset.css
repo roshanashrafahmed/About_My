@@ -10,7 +10,7 @@
   --brand: #286f6c; --brand-2: #4a9c98; --brand-3: #ffb648;
   --card: #ffffff; --border: #e6ebf2;
   --shadow: 0 20px 45px -20px rgba(20, 40, 90, 0.16);
-  --radius: 20px; --nav-h: 78px;
+  --radius: 20px; --nav-h: 60px;
 }
 :root[data-theme="dark"] {
   --bg: #0b0f14; --bg-alt: #11161d; --text: #eef2f6; --text-soft: #9aa5b1;
