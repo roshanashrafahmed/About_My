@@ -2,15 +2,27 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
 /**
- * Full-screen image viewer: arrows / swipe / thumbnails to move, Esc or backdrop to close.
+ * Full-screen image viewer. Screenshots sit side by side in a track that snaps
+ * to one image at a time: scroll the mouse wheel / trackpad, swipe, use the
+ * arrows or keys, or pick a thumbnail. Esc or the backdrop closes it.
  * images: [{ src, caption }]
  */
 export default function ImageLightbox({ images, title, note, onClose }) {
   const [index, setIndex] = useState(0);
+  const indexRef = useRef(0);
   const closeRef = useRef(null);
-  const touchX = useRef(null);
+  const trackRef = useRef(null);
+  const thumbsRef = useRef(null);
+  const wheelLock = useRef(0);
   const count = images.length;
-  const go = (step) => setIndex((i) => (i + step + count) % count);
+
+  const scrollToSlide = (i) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const reduce = document.documentElement.hasAttribute('data-reduce-motion');
+    track.scrollTo({ left: i * track.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
+  };
+  const go = (step) => scrollToSlide((indexRef.current + step + count) % count);
 
   useEffect(() => {
     const prevFocus = document.activeElement;
@@ -31,21 +43,55 @@ export default function ImageLightbox({ images, title, note, onClose }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // preload neighbours so arrowing feels instant
+  // Track which slide is in view as the track scrolls.
   useEffect(() => {
-    [1, -1].forEach((s) => { const img = new Image(); img.src = images[(index + s + count) % count].src; });
-  }, [index, images, count]);
+    const track = trackRef.current;
+    if (!track) return undefined;
+    let frame = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const i = Math.round(track.scrollLeft / track.clientWidth);
+        if (i !== indexRef.current && i >= 0 && i < count) {
+          indexRef.current = i;
+          setIndex(i);
+        }
+      });
+    };
+    // A vertical mouse wheel moves one slide at a time; trackpad sideways scrolling works natively.
+    const onWheel = (e) => {
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      e.preventDefault();
+      const now = Date.now();
+      if (now - wheelLock.current < 450) return;
+      wheelLock.current = now;
+      const next = indexRef.current + (e.deltaY > 0 ? 1 : -1);
+      if (next >= 0 && next < count) scrollToSlide(next);
+    };
+    // Keep the current slide in place when the window is resized.
+    const onResize = () => { track.scrollLeft = indexRef.current * track.clientWidth; };
+    track.addEventListener('scroll', onScroll, { passive: true });
+    track.addEventListener('wheel', onWheel, { passive: false });
+    window.addEventListener('resize', onResize);
+    return () => {
+      cancelAnimationFrame(frame);
+      track.removeEventListener('scroll', onScroll);
+      track.removeEventListener('wheel', onWheel);
+      window.removeEventListener('resize', onResize);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [count]);
 
-  const current = images[index];
+  // Keep the active thumbnail visible in the strip.
+  useEffect(() => {
+    const thumb = thumbsRef.current?.children[index];
+    thumb?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+  }, [index]);
+
+  const closeOnBackdrop = (e) => { if (e.target === e.currentTarget) onClose(); };
 
   return createPortal(
-    <div
-      className="lightbox"
-      role="dialog"
-      aria-modal="true"
-      aria-label={title}
-      onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
-    >
+    <div className="lightbox" role="dialog" aria-modal="true" aria-label={title} onClick={closeOnBackdrop}>
       <div className="lightbox-top">
         <div className="lightbox-title">
           <strong>{title}</strong>
@@ -57,20 +103,14 @@ export default function ImageLightbox({ images, title, note, onClose }) {
         </button>
       </div>
 
-      <figure
-        className="lightbox-stage"
-        onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
-        onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }}
-        onTouchEnd={(e) => {
-          if (touchX.current == null) return;
-          const dx = e.changedTouches[0].clientX - touchX.current;
-          if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
-          touchX.current = null;
-        }}
-      >
-        <img key={current.src} src={current.src} alt={current.caption} className="lightbox-img" />
-        <figcaption className="lightbox-caption">{current.caption}</figcaption>
-      </figure>
+      <div className="lightbox-track" ref={trackRef}>
+        {images.map((img, i) => (
+          <figure className="lightbox-stage" key={img.src} onClick={closeOnBackdrop} aria-hidden={i !== index}>
+            <img src={img.src} alt={img.caption} className="lightbox-img" loading={Math.abs(i - index) <= 1 ? 'eager' : 'lazy'} draggable="false" />
+            <figcaption className="lightbox-caption">{img.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
 
       {count > 1 && (
         <>
@@ -80,7 +120,7 @@ export default function ImageLightbox({ images, title, note, onClose }) {
           <button type="button" className="lightbox-btn lightbox-nav next" aria-label="Next image" onClick={() => go(1)}>
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 18 6-6-6-6"/></svg>
           </button>
-          <div className="lightbox-thumbs">
+          <div className="lightbox-thumbs" ref={thumbsRef}>
             {images.map((img, i) => (
               <button
                 type="button"
@@ -88,7 +128,7 @@ export default function ImageLightbox({ images, title, note, onClose }) {
                 className={`lightbox-thumb${i === index ? ' active' : ''}`}
                 aria-label={img.caption}
                 aria-current={i === index}
-                onClick={() => setIndex(i)}
+                onClick={() => scrollToSlide(i)}
               >
                 <img src={img.src} alt="" loading="lazy" />
               </button>
