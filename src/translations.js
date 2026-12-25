@@ -107,7 +107,7 @@ export const translations = {
     skills: {
       tag: '04',
       title: 'Skills',
-      list: ['HTML & CSS', 'JavaScript', 'Bootstrap', 'jQuery', 'React', 'Tailwind CSS', 'Python', 'Django', 'SQL', 'PostgreSQL', 'Postman', 'REST APIs', 'Git & GitHub', 'Vite'],
+      list: ['HTML & CSS', 'JavaScript', 'Bootstrap', 'jQuery', 'React', 'Tailwind CSS', 'Python', 'Django', 'FastAPI', 'SQL', 'PostgreSQL', 'Postman', 'REST APIs', 'Git & GitHub', 'Vite'],
       educationTitle: 'Education',
       education: [
         { title: 'M.Sc. Computer Science', desc: 'Hindusthan College of Arts and Science · 08/2022 – 05/2024 · Coimbatore, Tamil Nadu' },
@@ -243,7 +243,7 @@ export const translations = {
     skills: {
       tag: '04',
       title: 'திறன்கள்',
-      list: ['HTML & CSS', 'JavaScript', 'Bootstrap', 'jQuery', 'React', 'Tailwind CSS', 'Python', 'Django', 'SQL', 'PostgreSQL', 'Postman', 'REST APIs', 'Git & GitHub', 'Vite'],
+      list: ['HTML & CSS', 'JavaScript', 'Bootstrap', 'jQuery', 'React', 'Tailwind CSS', 'Python', 'Django', 'FastAPI', 'SQL', 'PostgreSQL', 'Postman', 'REST APIs', 'Git & GitHub', 'Vite'],
       educationTitle: 'கல்வி',
       education: [
         { title: 'M.Sc. கணினி அறிவியல்', desc: 'ஹிந்துஸ்தான் கலை மற்றும் அறிவியல் கல்லூரி · 08/2022 – 05/2024 · கோயம்புத்தூர், தமிழ்நாடு' },
@@ -379,7 +379,7 @@ export const translations = {
     skills: {
       tag: '04',
       title: 'कौशल',
-      list: ['HTML & CSS', 'JavaScript', 'Bootstrap', 'jQuery', 'React', 'Tailwind CSS', 'Python', 'Django', 'SQL', 'PostgreSQL', 'Postman', 'REST APIs', 'Git & GitHub', 'Vite'],
+      list: ['HTML & CSS', 'JavaScript', 'Bootstrap', 'jQuery', 'React', 'Tailwind CSS', 'Python', 'Django', 'FastAPI', 'SQL', 'PostgreSQL', 'Postman', 'REST APIs', 'Git & GitHub', 'Vite'],
       educationTitle: 'शिक्षा',
       education: [
         { title: 'M.Sc. कंप्यूटर साइंस', desc: 'हिंदुस्थान कॉलेज ऑफ आर्ट्स एंड साइंस · 08/2022 – 05/2024 · कोयंबटूर, तमिलनाडु' },
