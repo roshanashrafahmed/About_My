@@ -14,6 +14,7 @@ import ToTopButton from './components/ToTopButton.jsx';
 import Chatbot from './components/Chatbot.jsx';
 import ThemePanel from './components/ThemePanel.jsx';
 import ThemeEffects from './components/ThemeEffects.jsx';
+import { playThemeWave } from './themeWave.js';
 import { firebaseReady, isOwnerMode, logView, watchSiteConfig } from './firebase.js';
 import { CORNERS, DEFAULT_SETTINGS, FONTS, TEXT_SIZES, customAccentVars, loadFonts, readSettings, saveSettings } from './themeOptions.js';
 
@@ -30,7 +31,13 @@ export default function App() {
   const resetSettings = useCallback(() => setSettings(DEFAULT_SETTINGS), []);
   const [systemDark, setSystemDark] = useState(() => window.matchMedia('(prefers-color-scheme: dark)').matches);
   const theme = settings.mode === 'system' ? (systemDark ? 'dark' : 'light') : settings.mode;
-  const setTheme = useCallback((mode) => updateSettings({ mode }), [updateSettings]);
+  // Light/dark changes play the sun / moon wave; picking a mode that looks the same just saves it.
+  const setTheme = useCallback((mode) => {
+    const next = mode === 'system' ? (systemDark ? 'dark' : 'light') : mode;
+    const apply = () => updateSettings({ mode });
+    if (next === theme) apply();
+    else playThemeWave(next === 'dark', apply);
+  }, [updateSettings, systemDark, theme]);
   const [brightness, setBrightness] = useState(() => {
     const stored = localStorage.getItem('brightness');
     return stored ? Number(stored) : 100;
@@ -176,6 +183,7 @@ export default function App() {
         onClose={closeThemePanel}
         settings={settings}
         updateSettings={updateSettings}
+        setMode={setTheme}
         resetSettings={resetSettings}
         ownerMode={ownerMode}
         projectImages={projectImages}

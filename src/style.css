@@ -2107,3 +2107,38 @@ img { max-width: 100%; display: block; }
   border: 0;
   padding: 0;
 }
+
+/* ===== Light / dark change: sun or moon drops from the switch, theme spreads as a wave (themeWave.js) ===== */
+::view-transition { pointer-events: none; }
+.theme-waving::view-transition-old(root),
+.theme-waving::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+.theme-waving::view-transition-new(theme-orb) { animation: none; }
+/* Colours must switch at once inside the wave, not fade behind it. */
+.theme-waving *:not(.sun-moon-switch *),
+.theme-waving *::before,
+.theme-waving *::after { transition: none !important; }
+
+.theme-orb {
+  position: fixed; z-index: 9000;
+  width: 140px; height: 140px; margin-left: -70px;
+  display: grid; place-items: center;
+  pointer-events: none;
+  view-transition-name: theme-orb;
+}
+.theme-orb::before {
+  content: ''; position: absolute; inset: 0; border-radius: 50%;
+  animation: theme-orb-glow 2.2s ease both;
+}
+.theme-orb.sun::before { background: radial-gradient(circle, rgba(255, 190, 90, .6), rgba(255, 205, 130, .25) 45%, transparent 70%); }
+.theme-orb.moon::before { background: radial-gradient(circle, rgba(74, 122, 196, .6), rgba(50, 90, 160, .3) 45%, transparent 70%); }
+.theme-orb-body { position: relative; width: 92px; height: 92px; animation: theme-orb-drop 2.2s both; }
+.theme-orb-body svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.theme-orb-rays { transform-origin: 50px 50px; animation: theme-orb-spin 2.2s linear both; }
+@keyframes theme-orb-drop {
+  0% { opacity: 0; transform: translateY(-70px) scale(.2) rotate(-60deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1.3); }
+  35% { opacity: 1; transform: none; }
+  75% { opacity: 1; transform: none; animation-timing-function: ease-in; }
+  100% { opacity: 0; transform: translateY(-50px) scale(.4) rotate(20deg); }
+}
+@keyframes theme-orb-glow { 0%, 100% { opacity: 0; } 35%, 75% { opacity: 1; } }
+@keyframes theme-orb-spin { to { transform: rotate(90deg); } }

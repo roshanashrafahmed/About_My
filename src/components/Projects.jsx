@@ -6,18 +6,36 @@ const PROJECT_LINKS = [
   'https://github.com/roshanashrafahmed/airline-ticket-booking-using-python/blob/main/roshan1.py',
   'https://roshanashrafahmed.github.io/Ainext/index.html',
   'https://roshanashrafahmed.github.io/chatbot/',
-  null,
+  'http://115.245.93.26:4126/',
   [
     { label: 'Ascent', href: 'https://ascent.hrms.azcentrix.com/Auth/Login' },
     { label: 'Stylcove', href: 'https://homworks.azcentrix.com/Auth/Login' },
   ],
 ];
 
+const IWMS_IMG = `${import.meta.env.BASE_URL}assets/projects/iwms/`;
 const ASCENT_IMG = `${import.meta.env.BASE_URL}assets/projects/hrms/`;
 const STYLCOVE_IMG = `${import.meta.env.BASE_URL}assets/projects/stylcove/`;
 
-// Screenshot galleries per project index. All names, IDs, contacts and amounts in them are sample data.
+// Screenshot galleries per project index. Names, IDs, contacts and amounts in them are sample data,
+// except galleries marked `sampleData: false`, which are shown without the "sample data" note.
 const PROJECT_GALLERIES = {
+  3: [
+    {
+      label: 'Web App',
+      sampleData: false,
+      images: [
+        { src: `${IWMS_IMG}01-login.webp`, caption: 'Login — secure sign-in to the waste management workspace' },
+        { src: `${IWMS_IMG}02-superadmin-dashboard.webp`, caption: 'Superadmin dashboard — companies, projects, staff, collection trend and sign-in activity' },
+        { src: `${IWMS_IMG}03-operations-dashboard.webp`, caption: 'Operations dashboard — ward collection ticker, vehicle status, live map and grievances' },
+        { src: `${IWMS_IMG}04-admin-dashboard.webp`, caption: "Admin dashboard — today's vehicles, trips, collections and complaints" },
+        { src: `${IWMS_IMG}05-vehicle-status.webp`, caption: 'Vehicle status — live map with trip progress and collected weight per vehicle' },
+        { src: `${IWMS_IMG}06-vehicle-tracking.webp`, caption: 'Vehicle tracking — running, idle and parked vehicles on the map' },
+        { src: `${IWMS_IMG}07-vehicle-history.webp`, caption: 'Vehicle history — route playback for a selected vehicle and time range' },
+        { src: `${IWMS_IMG}08-company-master.webp`, caption: 'Company master — searchable records with status, filters and export' },
+      ],
+    },
+  ],
   4: [
     {
       label: 'Ascent',
@@ -87,7 +105,7 @@ export default function Projects({ showImages = true }) {
                   <span className="project-gallery-label">{t.projects.viewImages}</span>
                   <div className="flex flex-wrap gap-2">
                     {PROJECT_GALLERIES[i].map((g) => (
-                      <button type="button" key={g.label} className="project-gallery-btn" onClick={() => setGallery({ images: g.images, title: `${p.title} · ${g.label}` })}>
+                      <button type="button" key={g.label} className="project-gallery-btn" onClick={() => setGallery({ images: g.images, title: `${p.title} · ${g.label}`, note: g.sampleData === false ? null : t.projects.sampleData })}>
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>
                         {g.label}
                         <span className="project-gallery-count">{g.images.length}</span>
@@ -101,7 +119,7 @@ export default function Projects({ showImages = true }) {
         </div>
       </div>
       {gallery && (
-        <ImageLightbox images={gallery.images} title={gallery.title} note={t.projects.sampleData} onClose={() => setGallery(null)} />
+        <ImageLightbox images={gallery.images} title={gallery.title} note={gallery.note} onClose={() => setGallery(null)} />
       )}
     </section>
   );

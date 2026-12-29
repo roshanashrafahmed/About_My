@@ -93,7 +93,7 @@ export const translations = {
           date: 'Centralized Platform',
           desc: 'An application to manage waste collection, tracking, and recycling operations through a centralized platform.',
           tags: ['Full-Stack', 'SQL', 'Dashboard'],
-          linkLabel: null,
+          linkLabel: 'Visit Platform →',
         },
         {
           title: 'HRMS — Human Resource Management System',
@@ -229,7 +229,7 @@ export const translations = {
           date: 'மையப்படுத்தப்பட்ட தளம்',
           desc: 'மையப்படுத்தப்பட்ட தளம் மூலம் கழிவு சேகரிப்பு, கண்காணிப்பு மற்றும் மறுசுழற்சி செயல்பாடுகளை நிர்வகிக்கும் பயன்பாடு.',
           tags: ['Full-Stack', 'SQL', 'Dashboard'],
-          linkLabel: null,
+          linkLabel: 'தளத்தைப் பார்வையிட →',
         },
         {
           title: 'HRMS — மனித வள மேலாண்மை அமைப்பு',
@@ -365,7 +365,7 @@ export const translations = {
           date: 'केंद्रीकृत प्लेटफ़ॉर्म',
           desc: 'एक केंद्रीकृत प्लेटफ़ॉर्म के माध्यम से अपशिष्ट संग्रहण, ट्रैकिंग और पुनर्चक्रण संचालन का प्रबंधन करने वाला एप्लिकेशन।',
           tags: ['Full-Stack', 'SQL', 'Dashboard'],
-          linkLabel: null,
+          linkLabel: 'प्लेटफ़ॉर्म पर जाएँ →',
         },
         {
           title: 'HRMS — मानव संसाधन प्रबंधन प्रणाली',

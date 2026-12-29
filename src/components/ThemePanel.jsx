@@ -60,8 +60,8 @@ function AdminSection({ projectImages, onLocalProjectImages }) {
       .finally(() => setSaving(false));
   };
 
-  let hint = 'Stylcove & Ascent HRMS screenshots for all visitors';
-  if (!firebaseReady) hint = 'Stylcove & Ascent HRMS screenshots (saved in this browser)';
+  let hint = 'IWMS & HRMS screenshots for all visitors';
+  if (!firebaseReady) hint = 'IWMS & HRMS screenshots (saved in this browser)';
   else if (!owner) hint = 'Sign in as owner from the bell to change';
   else if (error) hint = error;
 
@@ -81,7 +81,7 @@ function AdminSection({ projectImages, onLocalProjectImages }) {
   );
 }
 
-export default function ThemePanel({ open, onClose, settings, updateSettings, resetSettings, ownerMode = false, projectImages = true, onLocalProjectImages }) {
+export default function ThemePanel({ open, onClose, settings, updateSettings, setMode, resetSettings, ownerMode = false, projectImages = true, onLocalProjectImages }) {
   const closeRef = useRef(null);
   const { mode, accent, customColor, font, textSize, corners, motion, cursor, chatbot } = settings;
 
@@ -126,7 +126,7 @@ export default function ThemePanel({ open, onClose, settings, updateSettings, re
             label="Appearance"
             options={MODES}
             value={mode}
-            onChange={(id) => updateSettings({ mode: id })}
+            onChange={setMode}
             renderOption={(o) => <>{MODE_ICONS[o.id]}<span>{o.label}</span></>}
           />
         </section>
