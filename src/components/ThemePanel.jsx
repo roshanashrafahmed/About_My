@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { firebaseReady, isOwner, updateSiteConfig, watchAuth } from '../firebase.js';
+import { PROJECT_IMAGE_SWITCHES, PROJECT_LINK_SWITCHES } from '../projectSwitches.js';
 import { ACCENTS, CORNERS, FONTS, MODES, TEXT_SIZES, isDefaultSettings, loadFonts } from '../themeOptions.js';
 
 const MODE_ICONS = {
@@ -42,46 +43,78 @@ function Switch({ label, hint, checked, onChange, disabled = false }) {
   );
 }
 
+// Collapsible group of switches; the row shows a summary and opens the list.
+function SwitchDropdown({ id, label, hint, switches, settings, disabled, onToggle }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button
+        type="button"
+        className="theme-switch-row"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setOpen((o) => !o)}
+      >
+        <span className="theme-switch-text">
+          <span className="theme-switch-label">{label}</span>
+          <span className="theme-switch-hint">{hint}</span>
+        </span>
+        <svg className={`theme-dropdown-arrow${open ? ' open' : ''}`} width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div id={id} className="theme-switch-list theme-switch-sublist" hidden={!open}>
+        {switches.map((s) => (
+          <Switch
+            key={s.key}
+            label={s.label}
+            hint={s.hint}
+            checked={settings[s.key]}
+            disabled={disabled}
+            onChange={(v) => onToggle(s.key, v)}
+          />
+        ))}
+      </div>
+    </>
+  );
+}
+
 // Admin-only controls (page opened with ?admin). Changes apply to every visitor,
 // so they need the owner's Google sign-in (done from the notification bell).
-function AdminSection({ projectImages, onLocalProjectImages }) {
+function AdminSection({ projectSettings, onLocalProjectSetting }) {
   const [user, setUser] = useState(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   useEffect(() => watchAuth(setUser), []);
   const owner = isOwner(user);
 
-  const toggle = (value) => {
-    if (!firebaseReady) { onLocalProjectImages(value); return; }
+  const toggle = (key, value) => {
+    if (!firebaseReady) { onLocalProjectSetting(key, value); return; }
     setSaving(true);
     setError('');
-    updateSiteConfig({ projectImages: value })
+    updateSiteConfig({ [key]: value })
       .catch(() => setError('Could not save. Check firestore.rules.'))
       .finally(() => setSaving(false));
   };
 
-  let hint = 'IWMS & HRMS screenshots for all visitors';
-  if (!firebaseReady) hint = 'IWMS & HRMS screenshots (saved in this browser)';
-  else if (!owner) hint = 'Sign in as owner from the bell to change';
-  else if (error) hint = error;
+  const hintFor = (switches, what) => {
+    if (firebaseReady && !owner) return 'Sign in as owner from the bell to change';
+    if (error) return error;
+    const on = switches.filter((s) => projectSettings[s.key]).length;
+    return `${on} of ${switches.length} ${what}${firebaseReady ? '' : ' (saved in this browser)'}`;
+  };
+  const shared = { settings: projectSettings, disabled: firebaseReady && (!owner || saving), onToggle: toggle };
 
   return (
     <section className="theme-panel-section">
       <h3 className="theme-panel-label">Admin</h3>
       <div className="theme-switch-list">
-        <Switch
-          label="Project images"
-          hint={hint}
-          checked={projectImages}
-          disabled={firebaseReady && (!owner || saving)}
-          onChange={toggle}
-        />
+        <SwitchDropdown id="projectLinkList" label="Project links" hint={hintFor(PROJECT_LINK_SWITCHES, 'links showing')} switches={PROJECT_LINK_SWITCHES} {...shared} />
+        <SwitchDropdown id="projectImageList" label="Project images" hint={hintFor(PROJECT_IMAGE_SWITCHES, 'projects showing images')} switches={PROJECT_IMAGE_SWITCHES} {...shared} />
       </div>
     </section>
   );
 }
 
-export default function ThemePanel({ open, onClose, settings, updateSettings, setMode, resetSettings, ownerMode = false, projectImages = true, onLocalProjectImages }) {
+export default function ThemePanel({ open, onClose, settings, updateSettings, setMode, resetSettings, ownerMode = false, projectSettings, onLocalProjectSetting }) {
   const closeRef = useRef(null);
   const { mode, accent, customColor, font, textSize, corners, motion, cursor, chatbot } = settings;
 
@@ -224,7 +257,7 @@ export default function ThemePanel({ open, onClose, settings, updateSettings, se
           </div>
         </section>
 
-        {ownerMode && <AdminSection projectImages={projectImages} onLocalProjectImages={onLocalProjectImages} />}
+        {ownerMode && <AdminSection projectSettings={projectSettings} onLocalProjectSetting={onLocalProjectSetting} />}
 
         <div className="theme-panel-foot">
           <button type="button" className="theme-reset" disabled={isDefault} onClick={resetSettings}>

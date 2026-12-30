@@ -16,6 +16,7 @@ import ThemePanel from './components/ThemePanel.jsx';
 import ThemeEffects from './components/ThemeEffects.jsx';
 import { playThemeWave } from './themeWave.js';
 import { firebaseReady, isOwnerMode, logView, watchSiteConfig } from './firebase.js';
+import { projectSettingsFrom, readLocalProjectSettings } from './projectSwitches.js';
 import { CORNERS, DEFAULT_SETTINGS, FONTS, TEXT_SIZES, customAccentVars, loadFonts, readSettings, saveSettings } from './themeOptions.js';
 
 const SECTION_IDS = ['home', 'about', 'experience', 'projects', 'skills', 'contact'];
@@ -46,14 +47,14 @@ export default function App() {
   const [ownerMode] = useState(isOwnerMode);
   const [themePanelOpen, setThemePanelOpen] = useState(false);
 
-  // Owner-controlled site settings; screenshots stay visible unless the owner turns them off.
+  // Owner-controlled site settings; project links and screenshots stay visible unless the owner turns them off.
   const [siteConfig, setSiteConfig] = useState({});
-  // Without Firebase the switch can only be remembered in this browser.
-  const [localImages, setLocalImages] = useState(() => localStorage.getItem('projectImages') !== 'false');
-  const projectImages = firebaseReady ? siteConfig.projectImages !== false : localImages;
-  const setLocalProjectImages = useCallback((value) => {
-    setLocalImages(value);
-    try { localStorage.setItem('projectImages', String(value)); } catch { /* storage blocked */ }
+  // Without Firebase the switches can only be remembered in this browser.
+  const [localProjects, setLocalProjects] = useState(readLocalProjectSettings);
+  const projectSettings = firebaseReady ? projectSettingsFrom(siteConfig) : localProjects;
+  const setLocalProjectSetting = useCallback((key, value) => {
+    setLocalProjects((prev) => ({ ...prev, [key]: value }));
+    try { localStorage.setItem(key, String(value)); } catch { /* storage blocked */ }
   }, []);
 
   useEffect(() => { logView(); }, []);
@@ -186,13 +187,13 @@ export default function App() {
         setMode={setTheme}
         resetSettings={resetSettings}
         ownerMode={ownerMode}
-        projectImages={projectImages}
-        onLocalProjectImages={setLocalProjectImages}
+        projectSettings={projectSettings}
+        onLocalProjectSetting={setLocalProjectSetting}
       />
       <Hero />
       <About />
       <Experience />
-      <Projects showImages={projectImages} />
+      <Projects projectSettings={projectSettings} />
       <Skills />
       <Contact />
       <Footer />

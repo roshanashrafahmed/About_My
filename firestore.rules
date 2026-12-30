@@ -36,8 +36,18 @@ service cloud.firestore {
     match /config/site {
       allow read: if true;
       allow write: if isOwner()
-        && request.resource.data.keys().hasOnly(['projectImages'])
-        && request.resource.data.projectImages is bool;
+        && request.resource.data.keys().hasOnly(['projectImages', 'iwmsImages', 'ascentImages', 'stylcoveImages',
+          'airlineLink', 'ainextLink', 'chatbotLink', 'iwmsLink', 'ascentLink', 'stylcoveLink'])
+        && request.resource.data.get('projectImages', true) is bool
+        && request.resource.data.get('iwmsImages', true) is bool
+        && request.resource.data.get('ascentImages', true) is bool
+        && request.resource.data.get('stylcoveImages', true) is bool
+        && request.resource.data.get('airlineLink', true) is bool
+        && request.resource.data.get('ainextLink', true) is bool
+        && request.resource.data.get('chatbotLink', true) is bool
+        && request.resource.data.get('iwmsLink', true) is bool
+        && request.resource.data.get('ascentLink', true) is bool
+        && request.resource.data.get('stylcoveLink', true) is bool;
     }
 
     match /{document=**} {

@@ -2,14 +2,16 @@ import { useState } from 'react';
 import { useLanguage } from '../LanguageContext.jsx';
 import ImageLightbox from './ImageLightbox.jsx';
 
+// Links per project index; without a `label` the translated link text is used.
+// `linkKey` is the admin switch that shows or hides the link (see projectSwitches.js).
 const PROJECT_LINKS = [
-  'https://github.com/roshanashrafahmed/airline-ticket-booking-using-python/blob/main/roshan1.py',
-  'https://roshanashrafahmed.github.io/Ainext/index.html',
-  'https://roshanashrafahmed.github.io/chatbot/',
-  'http://115.245.93.26:4126/',
+  [{ linkKey: 'airlineLink', href: 'https://github.com/roshanashrafahmed/airline-ticket-booking-using-python/blob/main/roshan1.py' }],
+  [{ linkKey: 'ainextLink', href: 'https://roshanashrafahmed.github.io/Ainext/index.html' }],
+  [{ linkKey: 'chatbotLink', href: 'https://roshanashrafahmed.github.io/chatbot/' }],
+  [{ linkKey: 'iwmsLink', href: 'http://115.245.93.26:4126/' }],
   [
-    { label: 'Ascent', href: 'https://ascent.hrms.azcentrix.com/Auth/Login' },
-    { label: 'Stylcove', href: 'https://homworks.azcentrix.com/Auth/Login' },
+    { linkKey: 'ascentLink', label: 'Ascent', href: 'https://ascent.hrms.azcentrix.com/Auth/Login' },
+    { linkKey: 'stylcoveLink', label: 'Stylcove', href: 'https://homworks.azcentrix.com/Auth/Login' },
   ],
 ];
 
@@ -19,10 +21,12 @@ const STYLCOVE_IMG = `${import.meta.env.BASE_URL}assets/projects/stylcove/`;
 
 // Screenshot galleries per project index. Names, IDs, contacts and amounts in them are sample data,
 // except galleries marked `sampleData: false`, which are shown without the "sample data" note.
+// `imageKey` is the admin switch that shows or hides the gallery (see projectSwitches.js).
 const PROJECT_GALLERIES = {
   3: [
     {
       label: 'Web App',
+      imageKey: 'iwmsImages',
       sampleData: false,
       images: [
         { src: `${IWMS_IMG}01-login.webp`, caption: 'Login — secure sign-in to the waste management workspace' },
@@ -39,6 +43,7 @@ const PROJECT_GALLERIES = {
   4: [
     {
       label: 'Ascent',
+      imageKey: 'ascentImages',
       images: [
         { src: `${ASCENT_IMG}1-dashboard.webp`, caption: 'Employee dashboard — attendance punch, calendar, leave summary & quick actions' },
         { src: `${ASCENT_IMG}6-approvals.webp`, caption: 'Approvals — pending leave requests by type with bulk approve, filters and export' },
@@ -51,6 +56,7 @@ const PROJECT_GALLERIES = {
     },
     {
       label: 'Stylcove',
+      imageKey: 'stylcoveImages',
       images: [
         { src: `${STYLCOVE_IMG}01-dashboard.webp`, caption: 'Dashboard — attendance punch, calendar, leave balance, holidays and birthdays' },
         { src: `${STYLCOVE_IMG}02-profile.webp`, caption: 'Profile — work profile, placement and personal & contact details' },
@@ -67,9 +73,11 @@ const PROJECT_GALLERIES = {
   ],
 };
 
-export default function Projects({ showImages = true }) {
+export default function Projects({ projectSettings }) {
   const { t } = useLanguage();
   const [gallery, setGallery] = useState(null);
+  const visibleLinks = (i) => (PROJECT_LINKS[i] || []).filter((l) => projectSettings[l.linkKey]);
+  const visibleGalleries = (i) => (PROJECT_GALLERIES[i] || []).filter((g) => projectSettings[g.imageKey]);
 
   return (
     <section className="section projects-section relative overflow-hidden py-[50px]" id="projects">
@@ -89,22 +97,21 @@ export default function Projects({ showImages = true }) {
               <div className="project-tags relative flex flex-wrap gap-2 mb-[18px]">
                 {p.tags.map((tag) => <span className="text-[0.75rem] font-semibold px-2.5 py-1 rounded-full" key={tag}>{tag}</span>)}
               </div>
-              {Array.isArray(PROJECT_LINKS[i]) ? (
-                <div className="relative flex flex-wrap gap-x-5 gap-y-1.5">
-                  {PROJECT_LINKS[i].map((l) => (
-                    <a href={l.href} target="_blank" rel="noopener" className="project-link font-semibold text-[0.9rem]" key={l.href}>{l.label} →</a>
-                  ))}
-                </div>
-              ) : PROJECT_LINKS[i] ? (
-                <a href={PROJECT_LINKS[i]} target="_blank" rel="noopener" className="project-link relative font-semibold text-[0.9rem]">{p.linkLabel}</a>
-              ) : (
+              {!PROJECT_LINKS[i] && (
                 <span className="project-link muted relative font-semibold text-[0.9rem]">{t.projects.internalProject}</span>
               )}
-              {showImages && PROJECT_GALLERIES[i] && (
+              {visibleLinks(i).length > 0 && (
+                <div className="relative flex flex-wrap gap-x-5 gap-y-1.5">
+                  {visibleLinks(i).map((l) => (
+                    <a href={l.href} target="_blank" rel="noopener" className="project-link font-semibold text-[0.9rem]" key={l.href}>{l.label ? `${l.label} →` : p.linkLabel}</a>
+                  ))}
+                </div>
+              )}
+              {visibleGalleries(i).length > 0 && (
                 <div className="project-gallery relative">
                   <span className="project-gallery-label">{t.projects.viewImages}</span>
                   <div className="flex flex-wrap gap-2">
-                    {PROJECT_GALLERIES[i].map((g) => (
+                    {visibleGalleries(i).map((g) => (
                       <button type="button" key={g.label} className="project-gallery-btn" onClick={() => setGallery({ images: g.images, title: `${p.title} · ${g.label}`, note: g.sampleData === false ? null : t.projects.sampleData })}>
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>
                         {g.label}

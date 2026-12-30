@@ -414,6 +414,10 @@ img { max-width: 100%; display: block; }
   text-align: left;
   cursor: pointer;
 }
+.theme-switch-sublist { padding-left: 14px; }
+.theme-switch-sublist[hidden] { display: none; }
+.theme-dropdown-arrow { flex-shrink: 0; color: var(--text-soft); transition: transform .2s ease; }
+.theme-dropdown-arrow.open { transform: rotate(180deg); }
 .theme-switch-row:disabled { cursor: not-allowed; opacity: 0.6; }
 .theme-switch-text { display: flex; flex-direction: column; }
 .theme-switch-label { font-size: 0.85rem; font-weight: 500; }
