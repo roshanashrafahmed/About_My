@@ -49,6 +49,15 @@ export const translations = {
           ],
         },
         {
+          title: 'Junior Software Developer',
+          date: '10/2025 — Present',
+          org: 'Ascent e-Digit Solutions Pvt. Ltd.',
+          desc: 'Working concurrently with Zigma, under the same management.',
+          items: [
+            'Contributing to the HRMS (Human Resource Management System) platform for managing employee records, attendance, leave and payroll.',
+          ],
+        },
+        {
           title: 'Tele Marketing Executive',
           date: '09/2024 — 02/2025',
           org: 'Justdial · Coimbatore, Tamil Nadu',
@@ -185,6 +194,15 @@ export const translations = {
           ],
         },
         {
+          title: 'ஜூனியர் மென்பொருள் டெவலப்பர்',
+          date: '10/2025 — தற்போது',
+          org: 'Ascent e-Digit Solutions Pvt. Ltd.',
+          desc: 'ஒரே நிர்வாகத்தின் கீழ், Zigma உடன் ஒரே நேரத்தில் பணியாற்றுதல்.',
+          items: [
+            'பணியாளர் பதிவுகள், வருகை, விடுப்பு மற்றும் ஊதியத்தை நிர்வகிக்கும் HRMS (மனித வள மேலாண்மை அமைப்பு) தளத்திற்கு பங்களித்தல்.',
+          ],
+        },
+        {
           title: 'டெலி மார்க்கெட்டிங் நிர்வாகி',
           date: '09/2024 — 02/2025',
           org: 'Justdial · கோயம்புத்தூர், தமிழ்நாடு',
@@ -318,6 +336,15 @@ export const translations = {
           items: [
             'कुशल वेब एप्लिकेशन बनाने और नवीन समाधान बनाने के लिए लगातार नई तकनीकों को सीखने पर ध्यान केंद्रित किया।',
             'अपशिष्ट संग्रहण, ट्रैकिंग और पुनर्चक्रण के लिए IWMS (एकीकृत अपशिष्ट प्रबंधन प्रणाली) प्लेटफ़ॉर्म में योगदान।',
+          ],
+        },
+        {
+          title: 'जूनियर सॉफ्टवेयर डेवलपर',
+          date: '10/2025 — वर्तमान',
+          org: 'Ascent e-Digit Solutions Pvt. Ltd.',
+          desc: 'एक ही प्रबंधन के अंतर्गत, Zigma के साथ-साथ कार्य।',
+          items: [
+            'कर्मचारी रिकॉर्ड, उपस्थिति, छुट्टी और पेरोल के प्रबंधन के लिए HRMS (मानव संसाधन प्रबंधन प्रणाली) प्लेटफ़ॉर्म में योगदान।',
           ],
         },
         {
